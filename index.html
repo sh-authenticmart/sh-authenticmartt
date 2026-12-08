@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>AUTHENTIC MART INDIA — Trust · Buy · Enjoy</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --dark: #0f172a;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #ea580c;
+      --primary-dark: #c2410c;
+      --green: #16a34a;
+      --border: #e2e8f0;
+      --pill-bg: #f1f5f9;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-size: 15px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    img, video, iframe, table {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      background: var(--dark);
+      color: #f8fafc;
+      font-size: 12.5px;
+      padding: 9px 42px 9px 14px;
+      text-align: center;
+      position: relative;
+      border-bottom: 2px solid var(--primary);
+    }
+    .top-bar a {
+      color: #fb923c;
+      font-weight: 600;
+      text-decoration: underline;
+      margin-left: 6px;
+    }
+    .top-bar-close {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .top-bar-close:hover {
+      background: #ef4444;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow);
+    }
+    .header-main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--dark);
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f5d2f, #2e3819);
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #15803d;
+      letter-spacing: 1px;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      min-width: 0;
+      max-width: 520px;
+      display: flex;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      padding: 9px 12px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .search-box button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0 14px;
+      cursor: pointer;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .btn-pill:hover {
+      background: var(--pill-bg);
+    }
+    .btn-pill.green {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    /* Category Bar */
+    .cat-bar {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 8px 16px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cat-btn.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1320px;
+      width: 100%;
+      margin: 16px auto;
+      padding: 0 16px;
+    }
+
+    /* Filter Panel */
+    .filter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .filter-row select {
+      flex: 1 1 170px;
+      min-width: 0;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .btn-reset {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .status-line {
+      font-size: 13.5px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .badge-ready {
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Spotlight Banner */
+    .spotlight {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .spotlight-tag {
+      color: #fb923c;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+    }
+    .spotlight h2 {
+      font-size: 19px;
+      margin: 4px 0;
+    }
+    .spotlight p {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .spotlight-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .spotlight-controls button {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .disc-badge {
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .season-badge {
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .wish-btn {
+      background: none;
+      border: none;
+      font-size: 17px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .card-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 6px;
+      overflow-wrap: anywhere;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .price-now {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+    .price-mrp {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+    .credit-line {
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .opt-group {
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .opt-group span {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+      color: #475569;
+    }
+    .opt-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .opt-pill {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .opt-pill.selected {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .btn-bag {
+      background: #f1f5f9;
+      color: var(--dark);
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .btn-buy {
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      padding: 9px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12.5px;
+      overflow-wrap: anywhere;
+    }
+    .btn-buy:hover {
+      background: var(--primary-dark);
+    }
+    .btn-disc {
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      text-decoration: none;
+      text-align: center;
+      padding: 7px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 22px 0;
+    }
+    .page-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .page-btn.active {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    /* Sections */
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .section-box h3 {
+      font-size: 17px;
+      margin-bottom: 10px;
+      color: var(--dark);
+    }
+    .folder-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      align-items: center;
+    }
+    .folder-links a {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .folder-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* Partner Stores */
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .store-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .store-card a {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12.5px;
+      text-decoration: none;
+      margin-top: 4px;
+    }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #475569;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      min-width: 0;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    /* Google Sheet Sync Box */
+    .sheet-sync-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .sheet-sync-box h4 {
+      color: #166534;
+      font-size: 14.5px;
+      margin-bottom: 6px;
+    }
+    .sync-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .btn-sync {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-sync:hover {
+      background: #15803d;
+    }
+
+    /* Policy */
+    .policy-item {
+      margin-bottom: 12px;
+    }
+    .policy-item h4 {
+      font-size: 14.5px;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .policy-item p,
+    .policy-item li {
+      font-size: 13px;
+      color: #334155;
+      overflow-wrap: anywhere;
+    }
+    .policy-item ul {
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    /* AI Box */
+    .ai-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .ai-chip {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ai-reply {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      overflow-wrap: anywhere;
+    }
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .ai-input-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .ai-input-row button {
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fff;
+      margin-top: 24px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 460px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .modal-close {
+      background: #f1f5f9;
+      color: var(--text);
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      html, body { font-size: 14px; }
+      .top-bar { font-size: 11.5px; padding: 8px 34px 8px 10px; text-align: left; }
+      .header-main { padding: 10px 12px; gap: 10px; }
+      .brand-title { font-size: 15.5px; }
+      .search-box { order: 3; flex: 1 1 100%; max-width: 100%; }
+      .header-actions { width: 100%; justify-content: space-between; gap: 6px; }
+      .btn-pill { flex: 1 1 auto; justify-content: center; padding: 6px 8px; font-size: 11.5px; }
+      .cat-bar { padding: 6px 12px 10px; gap: 6px; }
+      .cat-btn { padding: 6px 10px; font-size: 12px; }
+      .container { margin: 12px auto; padding: 0 12px; }
+      .grid { grid-template-columns: 1fr; gap: 12px; }
+      .spotlight { padding: 14px; }
+      .spotlight h2 { font-size: 16.5px; }
+      .ai-input-row { flex-direction: column; }
+      .ai-input-row button { width: 100%; }
+    }
+
+    @media (min-width: 1024px) {
+      html, body { font-size: 15px; }
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+      .section-box { padding: 20px 22px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar" id="topAnnouncementBar">
+    🛡️ Zero Platform Fee · Direct Official Indian Store Links (🇮🇳 India Trade Rules) · Live Google Sheet Auto-Sync Enabled · Full Credit to Official Indian Companies
+    <a href="#policySection">Read Indian Trade &amp; E-Commerce Policy ↓</a>
+    <button type="button" class="top-bar-close" title="Close Top Bar" aria-label="Close Top Bar" onclick="document.getElementById('topAnnouncementBar').style.display='none'">✕</button>
+  </div>
+
+  <header>
+    <div class="header-main">
+      <a href="#" class="brand" onclick="resetAll(event)">
+        <div class="brand-logo">A</div>
+        <div>
+          <div class="brand-title">AUTHENTIC MART <span style="font-size:12px;background:#ffedd5;color:#c2410c;padding:2px 6px;border-radius:6px;">🇮🇳 INDIA</span></div>
+          <div class="brand-sub">TRUST · BUY · ENJOY</div>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search Indian store products: Men, Women, Girl, Child, Winter, Summer, Daily Use..." oninput="applyFilters()">
+        <button type="button" onclick="applyFilters()" aria-label="Search">🔍</button>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-pill" onclick="openModal('authModal')">🔐 Sign In / Sign Up</button>
+        <button type="button" class="btn-pill green" onclick="openModal('addModal')">＋ Add Affiliate Item</button>
+        <button type="button" class="btn-pill" onclick="openModal('savedModal')">🤍 Saved (<span id="savedCount">0</span>)</button>
+        <button type="button" class="btn-pill" onclick="openModal('bagModal')">🛍️ Bag (<span id="bagCount">0</span>) · ₹ <span id="bagTotal">0</span></button>
+      </div>
+    </div>
+
+    <div class="cat-bar" id="catBar">
+      <button type="button" class="cat-btn active" data-cat="All" onclick="setCategory('All', this)">🏠 All India Store (<span id="totalBadge">112</span>)</button>
+      <button type="button" class="cat-btn" data-cat="Men" onclick="setCategory('Men', this)">👔 Men</button>
+      <button type="button" class="cat-btn" data-cat="Women" onclick="setCategory('Women', this)">👗 Women</button>
+      <button type="button" class="cat-btn" data-cat="Girl" onclick="setCategory('Girl', this)">🎀 Girl</button>
+      <button type="button" class="cat-btn" data-cat="Child" onclick="setCategory('Child', this)">🧸 Child</button>
+      <button type="button" class="cat-btn" data-wear="Top Wear" onclick="setWear('Top Wear', this)">👕 Top Wear</button>
+      <button type="button" class="cat-btn" data-wear="Bottom Wear" onclick="setWear('Bottom Wear', this)">👖 Bottom Wear</button>
+      <button type="button" class="cat-btn" data-wear="Footwear" onclick="setWear('Footwear', this)">👟 Footwear</button>
+      <button type="button" class="cat-btn" data-wear="Daily Use" onclick="setWear('Daily Use', this)">🧺 Daily Use</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="filter-card">
+      <div class="filter-row">
+        <select id="seasonFilter" onchange="applyFilters()">
+          <option value="All">All Seasons</option>
+          <option value="Summer">☀️ Summer</option>
+          <option value="Winter">❄️ Winter</option>
+          <option value="All-Season">🌤️ All-Season</option>
+        </select>
+
+        <select id="wearFilter" onchange="applyFilters()">
+          <option value="All">All Wear &amp; Folder Types</option>
+          <option value="Top Wear">Top Wear</option>
+          <option value="Bottom Wear">Bottom Wear</option>
+          <option value="Footwear">Footwear</option>
+          <option value="Daily Use">Daily Use</option>
+        </select>
+
+        <select id="brandFilter" onchange="applyFilters()">
+          <option value="All">🇮🇳 All India Official Stores</option>
+        </select>
+
+        <select id="sortFilter" onchange="applyFilters()">
+          <option value="featured">Sort: Featured</option>
+          <option value="priceLow">Price: Low to High</option>
+          <option value="priceHigh">Price: High to Low</option>
+          <option value="ratingHigh">Official Site Rating: High to Low</option>
+        </select>
+
+        <button type="button" class="btn-reset" onclick="resetAll()">Reset Filters</button>
+      </div>
+      <div class="filter-meta" id="sheetMetaLine">
+        Mobile · Tablet · PC Responsive · Verified Indian Official Brands Only · Google Sheet Auto-Sync Ready
+      </div>
+    </div>
+
+    <div class="status-line">
+      <strong>Showing <span id="showingCount">16</span> of <span id="filteredTotal">112</span> Verified Indian Store Products</strong>
+      <span class="badge-ready" id="syncBadge">● India Trade Ready</span>
+      <span><strong>Zero Platform Fee · Same Official Rate:</strong> Click <em>Buy Now</em> or <em>Visit Official Site for Discount</em> to shop directly via your official affiliate/profit link.</span>
+    </div>
+
+    <div class="spotlight">
+      <div>
+        <div class="spotlight-tag">DAILY USE SPOTLIGHT · OFFICE, COLLEGE &amp; HOME (INDIA)</div>
+        <h2>Daily Use Cotton Tees, Breathable Shirts &amp; Everyday Essentials</h2>
+        <p>Easy-wash everyday essentials from verified Indian brands with zero platform fee and direct official INR (₹) checkout.</p>
+      </div>
+      <div class="spotlight-controls">
+        <button type="button" onclick="prevPage()">← Prev</button>
+        <span id="spotPageIndicator">1 / 7</span>
+        <button type="button" onclick="nextPage()">Next →</button>
+        <button type="button" style="background:#ea580c;border:none;font-weight:700;" onclick="setWear('Daily Use')">Filter Daily Use Folder</button>
+      </div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+
+    <div class="pagination" id="paginationBar"></div>
+
+    <div class="section-box">
+      <h3>🧭 Quick Jump to Dedicated Category &amp; Daily Use Folders (Indian Brands)</h3>
+      <div class="folder-links">
+        <strong>👔 Men's Folder:</strong>
+        <a href="#productGrid" onclick="quickFilter('Men','All','All')">All Men</a> ·
+        <a href="#productGrid" onclick="quickFilter('Men','Summer','All')">Men Summer</a> ·
+        <a href="#productGrid" onclick="quickFilter('Men','Winter','All')">Men Winter</a> ·
+        <a href="#productGrid" onclick="quickFilter('Men','All','Top Wear')">Top Wear</a> ·
+        <a href="#productGrid" onclick="quickFilter('Men','All','Bottom Wear')">Bottom Wear</a> ·
+        <a href="#productGrid" onclick="quickFilter('Men','All','Footwear')">Footwear</a>
+      </div>
+      <div class="folder-links">
+        <strong>👗 Women's Folder:</strong>
+        <a href="#productGrid" onclick="quickFilter('Women','All','All')">All Women</a> ·
+        <a href="#productGrid" onclick="quickFilter('Women','Summer','All')">Women Summer</a> ·
+        <a href="#productGrid" onclick="quickFilter('Women','Winter','All')">Women Winter</a> ·
+        <a href="#productGrid" onclick="quickFilter('Women','All','Top Wear')">Top Wear</a> ·
+        <a href="#productGrid" onclick="quickFilter('Women','All','Bottom Wear')">Bottom Wear</a> ·
+        <a href="#productGrid" onclick="quickFilter('Women','All','Footwear')">Footwear</a>
+      </div>
+      <div class="folder-links">
+        <strong>🎀 Girl's, 🧸 Child's &amp; 🧺 Daily Use Folder:</strong>
+        <a href="#productGrid" onclick="quickFilter('Girl','All','All')">All Girl</a> ·
+        <a href="#productGrid" onclick="quickFilter('Girl','Summer','All')">Girl Summer</a> ·
+        <a href="#productGrid" onclick="quickFilter('Girl','Winter','All')">Girl Winter</a> ·
+        <a href="#productGrid" onclick="quickFilter('Child','All','All')">All Child</a> ·
+        <a href="#productGrid" onclick="quickFilter('All','All','Daily Use')">🧺 All Daily Use</a>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <h3>🇮🇳 Official India Affiliate Partner Stores (Full Credit to Official Companies)</h3>
+      <p style="font-size:13px;color:var(--muted);">Full credit for every official company name, product catalog, MRP/GST pricing transparency, and customer rating goes to the respective official Indian brand store. Your Brand-wise Ref/Affiliate ID is automatically attached.</p>
+      <div class="store-grid" id="storeGrid"></div>
+    </div>
+
+    <!-- OWNER DETAILS + BRAND-WISE REF/ID + GOOGLE SHEET LIVE SYNC -->
+    <div class="section-box" id="sheetConfigSection">
+      <h3>📊 Google Sheet Auto-Sync &amp; Brand-Wise Ref / Affiliate IDs</h3>
+      <p style="font-size:13px;color:var(--muted);">Apni Google Sheet ko <strong>File → Share → Publish to web → CSV</strong> karke link niche paste karein. Jab bhi aap Google Sheet mein naya Indian brand product ya profit link dalenge, website automatically update ho jayegi.</p>
+
+      <div class="sheet-sync-box">
+        <h4>🔗 Live Google Sheet CSV Connection (Auto-Updates Products &amp; Profit Links)</h4>
+        <div class="form-grid">
+          <div class="form-group" style="grid-column: 1 / -1;">
+            <label for="googleSheetCsvUrl">Google Sheet Published CSV URL (Columns: id, title, brand, cat, wear, season, mrp, price, rating, reviews, profit_link)</label>
+            <input type="url" id="googleSheetCsvUrl" placeholder="https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?output=csv" oninput="saveOwnerDetails()">
+          </div>
+          <div class="form-group">
+            <label for="sheetSyncMode">Catalog Mode</label>
+            <select id="sheetSyncMode" onchange="saveOwnerDetails(); syncGoogleSheet(true);">
+              <option value="merge">Merge Sheet Products + Built-in India Catalog</option>
+              <option value="only_sheet">Show Only Google Sheet Products</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="autoRefreshMins">Auto-Refresh Interval</label>
+            <select id="autoRefreshMins" onchange="setupAutoRefresh(); saveOwnerDetails();">
+              <option value="0">On Page Load + Manual Sync</option>
+              <option value="2">Every 2 Minutes (Live Auto-Update)</option>
+              <option value="5">Every 5 Minutes</option>
+              <option value="15">Every 15 Minutes</option>
+            </select>
+          </div>
+        </div>
+        <div class="sync-actions">
+          <button type="button" class="btn-sync" onclick="syncGoogleSheet(false)">🔄 Sync Google Sheet Now</button>
+          <button type="button" class="btn-pill" onclick="downloadSampleSheetCsv()">⬇️ Download Sample Google Sheet CSV Template</button>
+          <span id="sheetSyncStatus" style="font-size:12.5px;font-weight:600;color:#166534;">Ready to connect your Google Sheet.</span>
+        </div>
+      </div>
+
+      <h4 style="font-size:14.5px;margin-top:16px;color:var(--dark);">🏷️ Brand-Wise Affiliate Ref / Tracking IDs (Fallback when sheet row has no direct profit_link)</h4>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="refAmazon">Amazon India Associate Tag (tag=...)</label>
+          <input type="text" id="refAmazon" value="authenticmart-21" oninput="saveOwnerDetails()">
+        </div>
+        <div class="form-group">
+          <label for="refFlipkart">Flipkart Affiliate ID (affid=...)</label>
+          <input type="text" id="refFlipkart" value="authenticmart_fk" oninput="saveOwnerDetails()">
+        </div>
+        <div class="form-group">
+          <label for="refMyntra">Myntra / CueLinks / EarnKaro Ref ID</label>
+          <input type="text" id="refMyntra" value="authenticmart_myn" oninput="saveOwnerDetails()">
+        </div>
+        <div class="form-group">
+          <label for="refAjio">AJIO / Reliance Trends Ref ID</label>
+          <input type="text" id="refAjio" value="authenticmart_ajio" oninput="saveOwnerDetails()">
+        </div>
+        <div class="form-group">
+          <label for="refTata">Tata CLiQ Ref ID</label>
+          <input type="text" id="refTata" value="authenticmart_tata" oninput="saveOwnerDetails()">
+        </div>
+        <div class="form-group">
+          <label for="refNykaa">Nykaa Fashion Ref ID</label>
+          <input type="text" id="refNykaa" value="authenticmart_nykaa" oninput="saveOwnerDetails()">
+        </div>
+        <div class="form-group">
+          <label for="affiliateTag">Default / Other Indian Brands Ref ID</label>
+          <input type="text" id="affiliateTag" value="authenticmart-21" oninput="saveOwnerDetails()">
+        </div>
+      </div>
+
+      <h4 style="font-size:14.5px;margin-top:16px;color:var(--dark);">👤 Platform Owner &amp; Publisher Details</h4>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="ownerName">Owner / Publisher Name</label>
+          <input type="text" id="ownerName" value="Shashank Kumar (AUTHENTIC MART - Affiliater)" oninput="saveOwnerDetails()">
+        </div>
+        <div class="form-group">
+          <label for="brandName">Brand / Website Name</label>
+          <input type="text" id="brandName" value="AUTHENTIC MART — India Affiliate Store" oninput="saveOwnerDetails()">
+        </div>
+        <div class="form-group">
+          <label for="contactEmail">Contact Email</label>
+          <input type="email" id="contactEmail" value="shashankkumar1993280@gmail.com" oninput="saveOwnerDetails()">
+        </div>
+        <div class="form-group">
+          <label for="contactPhone">Phone / WhatsApp</label>
+          <input type="text" id="contactPhone" value="+91-9534113085 (WhatsApp Only · Chat Only)" oninput="saveOwnerDetails()">
+        </div>
+        <div class="form-group">
+          <label for="tradeRegion">Country / Trade Jurisdiction</label>
+          <input type="text" id="tradeRegion" value="India Trade Jurisdiction (INR ₹)" oninput="saveOwnerDetails()">
+        </div>
+      </div>
+    </div>
+
+    <div class="section-box" id="policySection">
+      <h3>⚖️ Terms, Brand Credit &amp; Indian Trade / E-Commerce Rule Policy</h3>
+
+      <div class="policy-item">
+        <h4>1. Zero Platform Fee &amp; Official MRP / Discount Transparency (Consumer Protection E-Commerce Rules, 2020)</h4>
+        <p>AUTHENTIC MART charges <strong>zero platform fees</strong> to Indian shoppers. In compliance with Indian trade and e-commerce display rules, product reference prices, discounts, and star ratings reflect the respective official Indian merchant store, and final payable amount (including applicable Indian GST and official coupons) is governed strictly on the official company checkout page.</p>
+      </div>
+
+      <div class="policy-item">
+        <h4>2. Full Credit to Official Indian Companies &amp; Country of Origin / Manufacturer Attribution</h4>
+        <p>100% credit for product quality, manufacturing, Country of Origin declarations, Legal Metrology MRP compliance, official star ratings, and brand trademarks goes to the respective official Indian companies (Amazon India, Flipkart Official, Myntra Fashion, AJIO Official, Tata CLiQ, Nykaa Fashion, Reliance Trends, and partner Indian brands).</p>
+      </div>
+
+      <div class="policy-item">
+        <h4>3. Indian Trade, Advertising &amp; Affiliate Disclosure Policy (Consumer Protection Act, 2019 &amp; ASCI Guidelines)</h4>
+        <ul>
+          <li><strong>Affiliate Disclosure:</strong> Under Indian e-commerce transparency and ASCI advertising guidelines for influencer/affiliate marketing, AUTHENTIC MART acts as an affiliate referral directory and may earn a referral commission on qualifying purchases at zero additional cost to the buyer.</li>
+          <li><strong>Domestic Indian Trade &amp; GST:</strong> All listed items on this India portal are routed to official Indian storefronts operating in INR (₹) under Indian tax/GST and domestic shipping rules.</li>
+          <li><strong>Direct Payment, Return, Refund &amp; Exchange:</strong> Payment, GST invoice generation, order dispatch, delivery, return, refund, replacement, and size exchange are handled directly by the official Indian brand/marketplace under their statutory and store policies.</li>
+        </ul>
+      </div>
+
+      <div class="policy-item">
+        <h4>4. Data Privacy &amp; Original Code Notice (DPDP Compliance Friendly)</h4>
+        <p>AUTHENTIC MART never collects, processes, or stores banking passwords, UPI PINs, or card numbers. Saved items, bag items, and owner details remain stored locally in your browser. Custom layout/script code in this file is written originally without bundled third-party code, while external Indian merchant names and affiliate programs belong to their respective owners.</p>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <h3>🤖 Free Built-in AI Shopping &amp; Indian Trade Rule Assistant (100% Free · No API Key Required)</h3>
+      <p style="font-size:13px;color:var(--muted);">Ask for outfit picks from our Indian brand catalog, official site ratings, seasonal wear, or Indian Trade &amp; E-Commerce rules.</p>
+      <div class="ai-chips">
+        <button type="button" class="ai-chip" onclick="askAI('Best summer wear under ₹1200 in India')">Best summer wear under ₹1200</button>
+        <button type="button" class="ai-chip" onclick="askAI('Highest rated Indian official store items')">Highest rated Indian store items</button>
+        <button type="button" class="ai-chip" onclick="askAI('Indian official brands list')">Indian official brands list</button>
+        <button type="button" class="ai-chip" onclick="askAI('Indian trade rule and e-commerce policy')">Indian trade &amp; discount policy</button>
+      </div>
+      <div class="ai-reply" id="aiReplyBox">
+        <strong>AUTHENTIC MART AI:</strong> Welcome! I am your free built-in Indian shopping &amp; trade rule assistant. Ask me about Indian store products, Google Sheet synced deals, or Indian Trade &amp; E-Commerce policy.
+      </div>
+      <div class="ai-input-row">
+        <input type="text" id="aiInput" placeholder="Type your question (e.g., 'Men winter jacket', 'Daily use footwear', 'Indian trade rules')..." onkeydown="if(event.key==='Enter') askAI()">
+        <button type="button" onclick="askAI()">Ask Free AI →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 AUTHENTIC MART INDIA — Trust · Buy · Enjoy · Indian Trade Rule Compliant · Google Sheet Auto-Sync · Full Credit to Official Indian Companies
+  </footer>
+
+  <!-- Modals -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>🔐 Sign In / Sign Up (Local Browser Session)</strong>
+        <button type="button" class="modal-close" onclick="closeModal('authModal')">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Saved locally in your browser for quick access to your saved Indian store items and shopping bag.</p>
+      <div class="form-group" style="margin-bottom:10px;">
+        <label for="userSessionInput">Your Name or Email</label>
+        <input type="text" id="userSessionInput" placeholder="Enter name or email">
+      </div>
+      <button type="button" class="btn-buy" style="width:100%;border:none;cursor:pointer;" onclick="saveUserSession()">Save Session</button>
+      <p id="sessionStatus" style="font-size:12px;color:var(--green);margin-top:8px;"></p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>＋ Add Indian Affiliate Product (Quick Local Entry)</strong>
+        <button type="button" class="modal-close" onclick="closeModal('addModal')">✕</button>
+      </div>
+      <div class="form-group" style="margin-bottom:8px;">
+        <label for="newProdTitle">Product Title</label>
+        <input type="text" id="newProdTitle" placeholder="e.g., Pure Cotton Kurta Set">
+      </div>
+      <div class="form-group" style="margin-bottom:8px;">
+        <label for="newProdBrand">Official Indian Brand</label>
+        <input type="text" id="newProdBrand" list="indianBrandSuggestions" value="Amazon India" placeholder="e.g., Amazon India, Boat, Mamaearth, Myntra Fashion">
+        <datalist id="indianBrandSuggestions">
+          <option value="Amazon India">
+          <option value="Flipkart Official">
+          <option value="Myntra Fashion">
+          <option value="AJIO Official">
+          <option value="Tata CLiQ">
+          <option value="Nykaa Fashion">
+          <option value="Reliance Trends">
+          <option value="boAt India">
+          <option value="Mamaearth">
+          <option value="Fabindia">
+        </datalist>
+      </div>
+      <div class="form-group" style="margin-bottom:8px;">
+        <label for="newProdProfitLink">Direct Profit / Affiliate Link (Optional)</label>
+        <input type="url" id="newProdProfitLink" placeholder="https://amzn.to/... or https://myntr.it/...">
+      </div>
+      <div class="form-group" style="margin-bottom:8px;">
+        <label for="newProdPrice">Price (₹ INR)</label>
+        <input type="number" id="newProdPrice" min="1" value="999">
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label for="newProdCat">Category</label>
+        <select id="newProdCat">
+          <option>Men</option>
+          <option>Women</option>
+          <option>Girl</option>
+          <option>Child</option>
+        </select>
+      </div>
+      <button type="button" class="btn-buy" style="width:100%;border:none;cursor:pointer;" onclick="addCustomProduct()">Add to India Store</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="savedModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>🤍 Saved Items</strong>
+        <button type="button" class="modal-close" onclick="closeModal('savedModal')">✕</button>
+      </div>
+      <div id="savedList" style="font-size:13px;max-height:300px;overflow:auto;">No saved items yet.</div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="bagModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong>🛍️ Shopping Bag (Official India Checkout)</strong>
+        <button type="button" class="modal-close" onclick="closeModal('bagModal')">✕</button>
+      </div>
+      <div id="bagList" style="font-size:13px;max-height:260px;overflow:auto;margin-bottom:12px;">Your bag is empty.</div>
+      <button type="button" class="btn-bag" style="width:100%;" onclick="clearBag()">Clear Bag</button>
+    </div>
+  </div>
+
+  <script>
+    const INDIAN_STORES = [
+      { name: "Amazon India", url: "https://www.amazon.in", rating: "4.6", reviews: "18.4K Official Reviews", note: "🇮🇳 India Store · GST & Prime Eligible" },
+      { name: "Flipkart Official", url: "https://www.flipkart.com", rating: "4.5", reviews: "14.2K Official Reviews", note: "🇮🇳 India Store · Domestic Dispatch" },
+      { name: "Myntra Fashion", url: "https://www.myntra.com", rating: "4.7", reviews: "22.1K Official Reviews", note: "🇮🇳 India Store · Fashion & Lifestyle" },
+      { name: "AJIO Official", url: "https://www.ajio.com", rating: "4.5", reviews: "11.8K Official Reviews", note: "🇮🇳 India Store · Direct Brand Catalog" },
+      { name: "Tata CLiQ", url: "https://www.tatacliq.com", rating: "4.6", reviews: "8.9K Official Reviews", note: "🇮🇳 India Store · Authentic Brand Promise" },
+      { name: "Nykaa Fashion", url: "https://www.nykaafashion.com", rating: "4.6", reviews: "9.4K Official Reviews", note: "🇮🇳 India Store · Curated Indian & Ethnic" },
+      { name: "Reliance Trends", url: "https://www.trends.ajio.com", rating: "4.4", reviews: "7.6K Official Reviews", note: "🇮🇳 India Store · Everyday & Seasonal" }
+    ];
+
+    const TITLES_BY_WEAR = {
+      "Top Wear": ["Combed Cotton Crew Tee", "Oxford Button-Down Shirt", "Thermal Ribbed Henley", "Printed Linen Kurta Top", "Fleece Zip Hoodie"],
+      "Bottom Wear": ["Stretch Tapered Chinos", "Slim Fit Selvedge Jeans", "Relaxed Cotton Cargo Pants", "Pleated Midi Skirt", "Brushed Fleece Joggers"],
+      "Footwear": ["Everyday Cushion Sneakers", "Breathable Mesh Runners", "Classic Leather Loafers", "Ergonomic Daily Slides", "Weather-Grip Trail Shoes"],
+      "Daily Use": ["3-Pack Daily Cotton Tees", "Quick-Dry Travel Shirt", "All-Day Comfort Slip-Ons", "Utility Everyday Tote & Wear", "Soft Lounge Track Set"]
+    };
+
+    const SIZES_BY_CAT = {
+      "Men": ["S", "M", "L", "XL", "XXL"],
+      "Women": ["XS", "S", "M", "L", "XL"],
+      "Girl": ["6-7Y", "8-9Y", "10-11Y", "12-13Y"],
+      "Child": ["2-3Y", "4-5Y", "6-7Y", "8-9Y"]
+    };
+
+    const COLORS = ["Charcoal", "Navy", "Olive", "Beige", "Maroon", "Sky Blue"];
+    const CATS = ["Men", "Women", "Girl", "Child"];
+    const WEARS = ["Top Wear", "Bottom Wear", "Footwear", "Daily Use"];
+    const SEASONS = ["Summer", "Winter", "All-Season"];
+
+    let baseProducts = [];
+    let sheetProducts = [];
+    let products = [];
+    let filteredProducts = [];
+    let currentPage = 1;
+    const perPage = 16;
+    let autoRefreshTimer = null;
+
+    let selectedCat = "All";
+    let selectedWear = "All";
+    let savedIds = [];
+    let bagItems = [];
+
+    function safeStorageGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return parsed ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeStorageSet(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {}
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function isSafeHttpUrl(rawUrl) {
+      const trimmed = String(rawUrl || "").trim();
+      if (!trimmed) return false;
+      try {
+        const parsed = new URL(trimmed);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    function buildIndiaCatalog() {
+      const list = [];
+      for (let i = 1; i <= 112; i++) {
+        const cat = CATS[i % CATS.length];
+        const wear = WEARS[(i + Math.floor(i / 4)) % WEARS.length];
+        const season = SEASONS[(i * 2) % SEASONS.length];
+        const store = INDIAN_STORES[i % INDIAN_STORES.length];
+        const names = TITLES_BY_WEAR[wear];
+        const title = names[i % names.length] + " #" + i;
+        const mrp = 999 + ((i * 137) % 2600);
+        const disc = 25 + ((i * 7) % 36);
+        const price = Math.max(399, Math.round(mrp * (1 - disc / 100)));
+        const rating = (4.1 + ((i % 9) * 0.1)).toFixed(1);
+        const reviews = 250 + ((i * 83) % 3400);
+
+        list.push({
+          id: "IN-" + i,
+          title,
+          cat,
+          wear,
+          season,
+          store: store.name,
+          storeUrl: store.url,
+          profitLink: "",
+          fromSheet: false,
+          mrp,
+          price,
+          disc,
+          rating,
+          reviews,
+          sizes: SIZES_BY_CAT[cat],
+          colors: [COLORS[i % COLORS.length], COLORS[(i + 1) % COLORS.length], COLORS[(i + 2) % COLORS.length]],
+          chosenSize: SIZES_BY_CAT[cat][0],
+          chosenColor: COLORS[i % COLORS.length]
+        });
+      }
+      return list;
+    }
+
+    function getBrandRefId(brandName) {
+      const b = String(brandName || "").toLowerCase();
+      const defTag = document.getElementById("affiliateTag").value.trim() || "authenticmart-21";
+      if (b.includes("amazon")) return document.getElementById("refAmazon").value.trim() || defTag;
+      if (b.includes("flipkart")) return document.getElementById("refFlipkart").value.trim() || defTag;
+      if (b.includes("myntra")) return document.getElementById("refMyntra").value.trim() || defTag;
+      if (b.includes("ajio") || b.includes("reliance") || b.includes("trends")) return document.getElementById("refAjio").value.trim() || defTag;
+      if (b.includes("tata")) return document.getElementById("refTata").value.trim() || defTag;
+      if (b.includes("nykaa")) return document.getElementById("refNykaa").value.trim() || defTag;
+      return defTag;
+    }
+
+    function getAffiliateUrl(baseUrl, prodId, brandName, directProfitLink) {
+      const refId = encodeURIComponent(getBrandRefId(brandName));
+
+      if (isSafeHttpUrl(directProfitLink)) {
+        const cleanLink = directProfitLink.trim();
+        const sep = cleanLink.includes("?") ? "&" : "?";
+        if (/^https?:\/\/([a-z0-9-]+\.)?amazon\.in(\/|$)/i.test(cleanLink) && !cleanLink.includes("tag=")) {
+          return `${cleanLink}${sep}tag=${refId}`;
+        }
+        if (/^https?:\/\/([a-z0-9-]+\.)?flipkart\.com(\/|$)/i.test(cleanLink) && !cleanLink.includes("affid=")) {
+          return `${cleanLink}${sep}affid=${refId}`;
+        }
+        return cleanLink;
+      }
+
+      const safeBase = isSafeHttpUrl(baseUrl) ? baseUrl.trim() : "https://www.amazon.in";
+      const sep = safeBase.includes("?") ? "&" : "?";
+      if (/^https?:\/\/([a-z0-9-]+\.)?amazon\.in(\/|$)/i.test(safeBase)) {
+        return `${safeBase}${sep}tag=${refId}&utm_source=authenticmart_india&utm_medium=affiliate&item=${encodeURIComponent(prodId)}`;
+      }
+      if (/^https?:\/\/([a-z0-9-]+\.)?flipkart\.com(\/|$)/i.test(safeBase)) {
+        return `${safeBase}${sep}affid=${refId}&utm_source=authenticmart_india&utm_medium=affiliate&item=${encodeURIComponent(prodId)}`;
+      }
+      return `${safeBase}${sep}ref=${refId}&utm_source=authenticmart_india&utm_medium=affiliate&item=${encodeURIComponent(prodId)}`;
+    }
+
+    function updateBrandDropdown() {
+      const select = document.getElementById("brandFilter");
+      const currentVal = select.value;
+      const uniqueBrands = Array.from(new Set(products.map(p => p.store).filter(Boolean)));
+      select.innerHTML = `<option value="All">🇮🇳 All India Official Stores (${uniqueBrands.length} Brands)</option>` +
+        uniqueBrands.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
+      if (uniqueBrands.includes(currentVal)) select.value = currentVal;
+    }
+
+    function renderStores() {
+      const box = document.getElementById("storeGrid");
+      box.innerHTML = INDIAN_STORES.map(s => `
+        <div class="store-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>${escapeHtml(s.name)}</strong>
+            <span style="font-size:12px;font-weight:700;color:#b45309;">★ ${escapeHtml(s.rating)}</span>
+          </div>
+          <span style="font-size:11.5px;color:#475569;">${escapeHtml(s.note)}</span>
+          <span style="font-size:11.5px;color:#166534;font-weight:600;">Ref ID: ${escapeHtml(getBrandRefId(s.name))}</span>
+          <a href="${escapeHtml(getAffiliateUrl(s.url, "STORE-" + s.name, s.name, ""))}" target="_blank" rel="noopener noreferrer">Official Site ↗</a>
+        </div>
+      `).join("");
+    }
+
+    function parseCsvLine(line) {
+      const result = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          result.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur.trim());
+      return result;
+    }
+
+    function parseGoogleSheetCsv(csvText) {
+      const lines = String(csvText || "").split(/\r?\n/).filter(l => l.trim().length > 0);
+      if (lines.length < 2) return [];
+      const headers = parseCsvLine(lines[0]).map(h => h.toLowerCase().replace(/[^a-z0-9_]/g, ""));
+      const items = [];
+
+      for (let r = 1; r < lines.length; r++) {
+        const cols = parseCsvLine(lines[r]);
+        const row = {};
+        headers.forEach((h, idx) => { row[h] = cols[idx] || ""; });
+
+        const title = row.title || row.product || row.name;
+        if (!title) continue;
+
+        const brand = row.brand || row.store || "Amazon India";
+        const catRaw = row.cat || row.category || "Men";
+        const cat = ["Men", "Women", "Girl", "Child"].find(c => c.toLowerCase() === catRaw.toLowerCase()) || "Men";
+        const wearRaw = row.wear || row.type || "Daily Use";
+        const wear = ["Top Wear", "Bottom Wear", "Footwear", "Daily Use"].find(w => w.toLowerCase() === wearRaw.toLowerCase()) || "Daily Use";
+        const seasonRaw = row.season || "All-Season";
+        const season = ["Summer", "Winter", "All-Season"].find(s => s.toLowerCase() === seasonRaw.toLowerCase()) || "All-Season";
+
+        const price = Math.max(1, Number(String(row.price || row.offerprice || "999").replace(/[^0-9.]/g, "")) || 999);
+        const mrp = Math.max(price, Number(String(row.mrp || Math.round(price * 1.35)).replace(/[^0-9.]/g, "")) || Math.round(price * 1.35));
+        const disc = mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 20;
+        const rating = row.rating || "4.6";
+        const reviews = row.reviews || "520";
+        const rawLink = row.profit_link || row.profitlink || row.link || row.url || "";
+        const profitLink = isSafeHttpUrl(rawLink) ? rawLink.trim() : "";
+
+        const matchedStore = INDIAN_STORES.find(s => s.name.toLowerCase().includes(brand.toLowerCase())) || INDIAN_STORES[0];
+
+        items.push({
+          id: row.id || ("GS-" + r),
+          title,
+          cat,
+          wear,
+          season,
+          store: brand,
+          storeUrl: matchedStore.url,
+          profitLink,
+          fromSheet: true,
+          mrp,
+          price,
+          disc,
+          rating,
+          reviews,
+          sizes: SIZES_BY_CAT[cat],
+          colors: ["Charcoal", "Navy", "Beige"],
+          chosenSize: SIZES_BY_CAT[cat][0],
+          chosenColor: "Charcoal"
+        });
+      }
+      return items;
+    }
+
+    function rebuildCombinedCatalog() {
+      const mode = document.getElementById("sheetSyncMode").value;
+      if (mode === "only_sheet" && sheetProducts.length > 0) {
+        products = [...sheetProducts];
+      } else {
+        products = [...sheetProducts, ...baseProducts];
+      }
+      updateBrandDropdown();
+      applyFilters();
+    }
+
+    async function syncGoogleSheet(silent) {
+      const urlInput = document.getElementById("googleSheetCsvUrl").value.trim();
+      const statusEl = document.getElementById("sheetSyncStatus");
+      const badgeEl = document.getElementById("syncBadge");
+
+      if (!urlInput) {
+        if (!silent) statusEl.textContent = "⚠️ Pehle Google Sheet ka Published CSV URL paste karein.";
+        rebuildCombinedCatalog();
+        return;
+      }
+
+      if (!isSafeHttpUrl(urlInput)) {
+        statusEl.textContent = "⚠️ Invalid URL. Kripya valid http:// ya https:// CSV link daalein.";
+        return;
+      }
+
+      statusEl.textContent = "⏳ Syncing Indian brands & profit links from Google Sheet...";
+      try {
+        const sep = urlInput.includes("?") ? "&" : "?";
+        const bustUrl = `${urlInput}${sep}_ts=${Date.now()}`;
+        const res = await fetch(bustUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const csvText = await res.text();
+        const parsed = parseGoogleSheetCsv(csvText);
+
+        if (!parsed.length) {
+          statusEl.textContent = "⚠️ Sheet connected, par valid product rows nahi mili. Columns check karein.";
+          return;
+        }
+
+        sheetProducts = parsed;
+        safeStorageSet("am_india_sheet_cache", sheetProducts);
+        const nowStr = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+        statusEl.textContent = `✅ Live Synced ${sheetProducts.length} Indian brand products & profit links at ${nowStr}`;
+        badgeEl.textContent = `● Sheet Live (${sheetProducts.length} Items)`;
+        rebuildCombinedCatalog();
+      } catch {
+        statusEl.textContent = "⚠️ Sheet fetch failed. Check ki Google Sheet 'Publish to web (CSV)' par public hai.";
+      }
+    }
+
+    function setupAutoRefresh() {
+      if (autoRefreshTimer) clearInterval(autoRefreshTimer);
+      const mins = Number(document.getElementById("autoRefreshMins").value) || 0;
+      if (mins > 0) {
+        autoRefreshTimer = setInterval(() => syncGoogleSheet(true), mins * 60 * 1000);
+      }
+    }
+
+    function downloadSampleSheetCsv() {
+      const csvRows = [
+        "id,title,brand,cat,wear,season,mrp,price,rating,reviews,profit_link",
+        "IN-GS-1,Pure Cotton Formal Office Shirt,Myntra Fashion,Men,Top Wear,All-Season,1699,849,4.7,1420,https://www.myntra.com/?ref=authenticmart_myn",
+        "IN-GS-2,Handloom Cotton Anarkali Kurta,Nykaa Fashion,Women,Top Wear,Summer,2199,1099,4.8,980,https://www.nykaafashion.com/?ref=authenticmart_nykaa",
+        "IN-GS-3,Lightweight Running Sports Shoes,Flipkart Official,Men,Footwear,All-Season,1999,899,4.5,2310,https://www.flipkart.com/?affid=authenticmart_fk",
+        "IN-GS-4,Daily Use 3-Pack Combed Cotton Tees,Amazon India,Men,Daily Use,Summer,1299,649,4.6,3150,https://www.amazon.in/?tag=authenticmart-21",
+        "IN-GS-5,Kids Winter Fleece Hoodie Set,AJIO Official,Child,Top Wear,Winter,1499,749,4.6,640,https://www.ajio.com/?ref=authenticmart_ajio"
+      ].join("\n");
+      const blob = new Blob([csvRows], { type: "text/csv;charset=utf-8;" });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = blobUrl;
+      a.download = "authentic_mart_india_brands_template.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+    }
+
+    function setCategory(cat, btnEl) {
+      selectedCat = cat;
+      selectedWear = "All";
+      document.getElementById("wearFilter").value = "All";
+      highlightCatBtn(btnEl || document.querySelector(`.cat-btn[data-cat="${cat}"]`));
+      applyFilters();
+    }
+
+    function setWear(wear, btnEl) {
+      selectedWear = wear;
+      document.getElementById("wearFilter").value = wear;
+      highlightCatBtn(btnEl || document.querySelector(`.cat-btn[data-wear="${wear}"]`));
+      applyFilters();
+    }
+
+    function highlightCatBtn(activeBtn) {
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      if (activeBtn) activeBtn.classList.add("active");
+    }
+
+    function quickFilter(cat, season, wear) {
+      selectedCat = cat;
+      selectedWear = wear;
+      document.getElementById("seasonFilter").value = season;
+      document.getElementById("wearFilter").value = wear;
+      highlightCatBtn(document.querySelector(`.cat-btn[data-cat="${cat}"]`) || document.querySelector(`.cat-btn[data-wear="${wear}"]`));
+      applyFilters();
+    }
+
+    function resetAll(ev) {
+      if (ev) ev.preventDefault();
+      selectedCat = "All";
+      selectedWear = "All";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("seasonFilter").value = "All";
+      document.getElementById("wearFilter").value = "All";
+      document.getElementById("brandFilter").value = "All";
+      document.getElementById("sortFilter").value = "featured";
+      highlightCatBtn(document.querySelector('.cat-btn[data-cat="All"]'));
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const season = document.getElementById("seasonFilter").value;
+      const wear = document.getElementById("wearFilter").value;
+      const brand = document.getElementById("brandFilter").value;
+      const sort = document.getElementById("sortFilter").value;
+
+      selectedWear = wear;
+
+      filteredProducts = products.filter(p => {
+        if (selectedCat !== "All" && p.cat !== selectedCat) return false;
+        if (selectedWear !== "All" && p.wear !== selectedWear) return false;
+        if (season !== "All" && p.season !== season) return false;
+        if (brand !== "All" && p.store !== brand) return false;
+        if (q) {
+          const hay = `${p.title} ${p.cat} ${p.wear} ${p.season} ${p.store}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === "priceLow") filteredProducts.sort((a, b) => a.price - b.price);
+      else if (sort === "priceHigh") filteredProducts.sort((a, b) => b.price - a.price);
+      else if (sort === "ratingHigh") filteredProducts.sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating));
+
+      currentPage = 1;
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const totalPages = Math.max(1, Math.ceil(filteredProducts.length / perPage));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * perPage;
+      const slice = filteredProducts.slice(start, start + perPage);
+
+      document.getElementById("totalBadge").textContent = products.length;
+      document.getElementById("showingCount").textContent = slice.length;
+      document.getElementById("filteredTotal").textContent = filteredProducts.length;
+      document.getElementById("spotPageIndicator").textContent = `${currentPage} / ${totalPages}`;
+
+      const grid = document.getElementById("productGrid");
+      if (!slice.length) {
+        grid.innerHTML = `<div class="section-box" style="grid-column:1/-1;text-align:center;">No Indian store items match your current filter. Click <strong>Reset Filters</strong>.</div>`;
+      } else {
+        grid.innerHTML = slice.map(p => {
+          const isSaved = savedIds.includes(p.id);
+          const buyUrl = escapeHtml(getAffiliateUrl(p.storeUrl, p.id, p.store, p.profitLink));
+          const sheetTag = p.fromSheet ? `<span style="background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px;font-size:10.5px;margin-left:4px;">SHEET LIVE</span>` : "";
+          return `
+            <div class="card">
+              <div>
+                <div class="card-top">
+                  <span class="disc-badge">${escapeHtml(p.disc)}% OFF</span>
+                  <span class="season-badge">${p.season === "Summer" ? "☀️" : p.season === "Winter" ? "❄️" : "🌤️"} ${escapeHtml(p.season)}</span>
+                  <button type="button" class="wish-btn" onclick="toggleSave('${escapeHtml(p.id)}')" title="Save item">${isSaved ? "❤️" : "🤍"}</button>
+                </div>
+                <div class="card-meta">📁 ${escapeHtml(p.cat)} · ${escapeHtml(p.wear)} · 🇮🇳 India ${sheetTag}</div>
+                <div class="card-title">${escapeHtml(p.title)}</div>
+                <div class="price-row">
+                  <span class="price-now">₹${escapeHtml(p.price)}</span>
+                  <span class="price-mrp">₹${escapeHtml(p.mrp)}</span>
+                </div>
+                <div class="credit-line">✓ Zero platform fee · Credit to ${escapeHtml(p.store)}</div>
+
+                <div class="opt-group">
+                  <span>Size</span>
+                  <div class="opt-pills">
+                    ${p.sizes.map(sz => `<button type="button" class="opt-pill ${p.chosenSize === sz ? "selected" : ""}" onclick="selectOpt('${escapeHtml(p.id)}','size','${escapeHtml(sz)}',this)">${escapeHtml(sz)}</button>`).join("")}
+                  </div>
+                </div>
+
+                <div class="opt-group">
+                  <span>Colour</span>
+                  <div class="opt-pills">
+                    ${p.colors.map(cl => `<button type="button" class="opt-pill ${p.chosenColor === cl ? "selected" : ""}" onclick="selectOpt('${escapeHtml(p.id)}','color','${escapeHtml(cl)}',this)">${escapeHtml(cl)}</button>`).join("")}
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-actions">
+                <button type="button" class="btn-bag" onclick="addToBag('${escapeHtml(p.id)}')">+ Add Bag</button>
+                <a class="btn-buy" href="${buyUrl}" target="_blank" rel="noopener noreferrer">Buy Now ${escapeHtml(p.store)} · ★ ${escapeHtml(p.rating)} (${escapeHtml(p.reviews)})</a>
+                <a class="btn-disc" href="${buyUrl}" target="_blank" rel="noopener noreferrer">🏷️ Visit Official Site for Discount (${escapeHtml(p.store)}) ↗</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      renderPagination(totalPages);
+      updateCounters();
+    }
+
+    function renderPagination(totalPages) {
+      const bar = document.getElementById("paginationBar");
+      if (totalPages <= 1) {
+        bar.innerHTML = "";
+        return;
+      }
+      let html = `<button type="button" class="page-btn" onclick="prevPage()">← Prev</button>`;
+      for (let p = 1; p <= totalPages; p++) {
+        html += `<button type="button" class="page-btn ${p === currentPage ? "active" : ""}" onclick="goPage(${p})">${p}</button>`;
+      }
+      html += `<button type="button" class="page-btn" onclick="nextPage()">Next →</button>`;
+      bar.innerHTML = html;
+    }
+
+    function goPage(p) {
+      currentPage = p;
+      renderProducts();
+      window.scrollTo({ top: 220, behavior: "smooth" });
+    }
+    function prevPage() {
+      if (currentPage > 1) goPage(currentPage - 1);
+    }
+    function nextPage() {
+      const maxP = Math.ceil(filteredProducts.length / perPage);
+      if (currentPage < maxP) goPage(currentPage + 1);
+    }
+
+    function selectOpt(prodId, type, val, el) {
+      const prod = products.find(x => x.id === prodId);
+      if (!prod) return;
+      if (type === "size") prod.chosenSize = val;
+      if (type === "color") prod.chosenColor = val;
+      el.parentElement.querySelectorAll(".opt-pill").forEach(b => b.classList.remove("selected"));
+      el.classList.add("selected");
+    }
+
+    function toggleSave(id) {
+      if (savedIds.includes(id)) savedIds = savedIds.filter(x => x !== id);
+      else savedIds.push(id);
+      safeStorageSet("am_india_saved", savedIds);
+      renderProducts();
+      renderSavedModal();
+    }
+
+    function addToBag(id) {
+      const prod = products.find(x => x.id === id);
+      if (!prod) return;
+      bagItems.push({
+        id: prod.id,
+        title: prod.title,
+        store: prod.store,
+        price: prod.price,
+        size: prod.chosenSize,
+        color: prod.chosenColor,
+        url: getAffiliateUrl(prod.storeUrl, prod.id, prod.store, prod.profitLink)
+      });
+      safeStorageSet("am_india_bag", bagItems);
+      updateCounters();
+      renderBagModal();
+    }
+
+    function clearBag() {
+      bagItems = [];
+      safeStorageSet("am_india_bag", []);
+      updateCounters();
+      renderBagModal();
+    }
+
+    function updateCounters() {
+      document.getElementById("savedCount").textContent = savedIds.length;
+      document.getElementById("bagCount").textContent = bagItems.length;
+      const sum = bagItems.reduce((acc, item) => acc + Number(item.price || 0), 0);
+      document.getElementById("bagTotal").textContent = sum;
+    }
+
+    function openModal(id) {
+      if (id === "savedModal") renderSavedModal();
+      if (id === "bagModal") renderBagModal();
+      const modal = document.getElementById(id);
+      if (modal) modal.style.display = "flex";
+    }
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) modal.style.display = "none";
+    }
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) backdrop.style.display = "none";
+      });
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop").forEach(m => {
+          m.style.display = "none";
+        });
+      }
+    });
+
+    function renderSavedModal() {
+      const el = document.getElementById("savedList");
+      if (!savedIds.length) {
+        el.innerHTML = "No saved items yet.";
+        return;
+      }
+      el.innerHTML = savedIds.map(id => {
+        const p = products.find(x => x.id === id);
+        if (!p) return "";
+        return `<div style="padding:8px 0;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div><strong>${escapeHtml(p.title)}</strong><br><span style="color:#64748b;">${escapeHtml(p.store)} · ₹${escapeHtml(p.price)}</span></div>
+          <a href="${escapeHtml(getAffiliateUrl(p.storeUrl, p.id, p.store, p.profitLink))}" target="_blank" rel="noopener noreferrer" style="color:#ea580c;font-weight:700;text-decoration:none;">Buy ↗</a>
+        </div>`;
+      }).join("");
+    }
+
+    function renderBagModal() {
+      const el = document.getElementById("bagList");
+      if (!bagItems.length) {
+        el.innerHTML = "Your bag is empty.";
+        return;
+      }
+      el.innerHTML = bagItems.map(item => `
+        <div style="padding:8px 0;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div><strong>${escapeHtml(item.title)}</strong> (${escapeHtml(item.size)}, ${escapeHtml(item.color)})<br><span style="color:#64748b;">${escapeHtml(item.store)} · ₹${escapeHtml(item.price)}</span></div>
+          <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" style="color:#ea580c;font-weight:700;text-decoration:none;">Official Checkout ↗</a>
+        </div>
+      `).join("");
+    }
+
+    function saveUserSession() {
+      const val = document.getElementById("userSessionInput").value.trim();
+      safeStorageSet("am_india_user", val);
+      document.getElementById("sessionStatus").textContent = val ? `Signed in locally as: ${val}` : "Session cleared.";
+    }
+
+    function addCustomProduct() {
+      const title = document.getElementById("newProdTitle").value.trim();
+      const store = document.getElementById("newProdBrand").value.trim() || "Amazon India";
+      const rawLink = document.getElementById("newProdProfitLink").value.trim();
+      const profitLink = isSafeHttpUrl(rawLink) ? rawLink : "";
+      const price = Math.max(1, Number(document.getElementById("newProdPrice").value) || 999);
+      const cat = document.getElementById("newProdCat").value;
+      if (!title) return;
+      const stObj = INDIAN_STORES.find(s => s.name.toLowerCase().includes(store.toLowerCase())) || INDIAN_STORES[0];
+      sheetProducts.unshift({
+        id: "IN-CUSTOM-" + Date.now(),
+        title,
+        cat,
+        wear: "Daily Use",
+        season: "All-Season",
+        store,
+        storeUrl: stObj.url,
+        profitLink,
+        fromSheet: true,
+        mrp: Math.round(price * 1.4),
+        price,
+        disc: 28,
+        rating: stObj.rating,
+        reviews: 420,
+        sizes: SIZES_BY_CAT[cat],
+        colors: ["Charcoal", "Navy", "Beige"],
+        chosenSize: SIZES_BY_CAT[cat][0],
+        chosenColor: "Charcoal"
+      });
+      document.getElementById("newProdTitle").value = "";
+      document.getElementById("newProdProfitLink").value = "";
+      closeModal("addModal");
+      rebuildCombinedCatalog();
+    }
+
+    function saveOwnerDetails() {
+      const data = {
+        googleSheetCsvUrl: document.getElementById("googleSheetCsvUrl").value,
+        sheetSyncMode: document.getElementById("sheetSyncMode").value,
+        autoRefreshMins: document.getElementById("autoRefreshMins").value,
+        refAmazon: document.getElementById("refAmazon").value,
+        refFlipkart: document.getElementById("refFlipkart").value,
+        refMyntra: document.getElementById("refMyntra").value,
+        refAjio: document.getElementById("refAjio").value,
+        refTata: document.getElementById("refTata").value,
+        refNykaa: document.getElementById("refNykaa").value,
+        ownerName: document.getElementById("ownerName").value,
+        brandName: document.getElementById("brandName").value,
+        contactEmail: document.getElementById("contactEmail").value,
+        contactPhone: document.getElementById("contactPhone").value,
+        tradeRegion: document.getElementById("tradeRegion").value,
+        affiliateTag: document.getElementById("affiliateTag").value
+      };
+      safeStorageSet("am_india_owner", data);
+      renderStores();
+      renderProducts();
+    }
+
+    function loadOwnerDetails() {
+      const saved = safeStorageGet("am_india_owner", null);
+      if (!saved || typeof saved !== "object") return;
+      const fields = [
+        "googleSheetCsvUrl", "sheetSyncMode", "autoRefreshMins",
+        "refAmazon", "refFlipkart", "refMyntra", "refAjio", "refTata", "refNykaa",
+        "ownerName", "brandName", "contactEmail", "contactPhone", "tradeRegion", "affiliateTag"
+      ];
+      fields.forEach(id => {
+        if (saved[id] !== undefined && document.getElementById(id)) {
+          document.getElementById(id).value = saved[id];
+        }
+      });
+    }
+
+    function askAI(preset) {
+      const inp = document.getElementById("aiInput");
+      const q = (preset || inp.value || "").trim();
+      if (!q) return;
+      if (!preset) inp.value = "";
+      const ql = q.toLowerCase();
+      let reply = "";
+
+      if (ql.includes("summer") || ql.includes("1200")) {
+        const picks = products.filter(p => p.season === "Summer" && p.price <= 1200).slice(0, 3);
+        reply = picks.length
+          ? "Top Indian Summer picks under ₹1200: " + picks.map(p => `${p.title} (${p.store} — ₹${p.price}, ★${p.rating})`).join("; ")
+          : "No summer items under ₹1200 matched current filters.";
+      } else if (ql.includes("highest") || ql.includes("rating")) {
+        const top = [...products].sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating)).slice(0, 3);
+        reply = "Highest rated official Indian store items: " + top.map(p => `${p.title} (${p.store} — ★${p.rating}, ₹${p.price})`).join("; ");
+      } else if (ql.includes("brand") || ql.includes("list")) {
+        const brands = Array.from(new Set(products.map(p => p.store)));
+        reply = "Active Indian Official Brands on this page: " + brands.join(", ") + ".";
+      } else if (ql.includes("trade") || ql.includes("rule") || ql.includes("policy") || ql.includes("discount")) {
+        reply = "Under Indian Trade & Consumer Protection E-Commerce Rules: AUTHENTIC MART charges ₹0 platform fee, discloses affiliate referral links transparently, gives full credit to official Indian brands, and leaves payment/GST/returns directly with the official Indian merchant.";
+      } else {
+        const matches = products.filter(p => `${p.title} ${p.cat} ${p.wear} ${p.season} ${p.store}`.toLowerCase().includes(ql)).slice(0, 3);
+        reply = matches.length
+          ? "Matching Indian store items: " + matches.map(p => `${p.title} (${p.store} — ₹${p.price}, ★${p.rating})`).join("; ")
+          : `No exact item matched "${q}". Try searching Men, Women, Girl, Child, Summer, Winter, or Daily Use.`;
+      }
+
+      document.getElementById("aiReplyBox").innerHTML = `<strong>AUTHENTIC MART AI (${escapeHtml(q)}):</strong> ${escapeHtml(reply)}`;
+    }
+
+    // Initialize App
+    const rawSaved = safeStorageGet("am_india_saved", []);
+    const rawBag = safeStorageGet("am_india_bag", []);
+    const rawSheet = safeStorageGet("am_india_sheet_cache", []);
+    savedIds = Array.isArray(rawSaved) ? rawSaved : [];
+    bagItems = Array.isArray(rawBag) ? rawBag : [];
+    sheetProducts = Array.isArray(rawSheet) ? rawSheet : [];
+
+    loadOwnerDetails();
+    baseProducts = buildIndiaCatalog();
+    rebuildCombinedCatalog();
+    renderStores();
+    setupAutoRefresh();
+    if (document.getElementById("googleSheetCsvUrl").value.trim()) {
+      syncGoogleSheet(true);
+    }
+  </script>
+</body>
+</html>
